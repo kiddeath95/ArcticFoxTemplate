@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Fox Habitat - Minimalist Arctic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 123, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 300;
+            color: #007bff;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #007bff;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: 200;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 80px 0;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section h2 {
+            font-size: 2.5em;
+            font-weight: 300;
+            color: #007bff;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section p {
+            font-size: 1.1em;
+            color: #6c757d;
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 123, 255, 0.1);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .info-card h3 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 300;
+        }
+        
+        .info-card p {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            margin-top: 40px;
+        }
+        
+        .back-link:hover {
+            background: #0056b3;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🦊 Arctic Fox</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="habitat.html">Habitat</a></li>
+                <li><a href="endangered.html">Endangered</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Arctic Fox Habitat</h1>
+            <p>Discover the harsh yet beautiful Arctic tundra where these magnificent creatures call home</p>
+        </div>
+    </section>
+    
+    <section class="content">
+        <div class="container">
+            <div class="section">
+                <h2>The Arctic Tundra</h2>
+                <p>The Arctic Fox inhabits one of the most extreme environments on Earth - the Arctic tundra. This vast, treeless landscape stretches across the northern regions of North America, Europe, and Asia, where temperatures can drop to -50°C (-58°F) in winter.</p>
+                
+                <p>Despite these harsh conditions, the Arctic tundra is home to a surprisingly diverse ecosystem. The landscape is characterized by permafrost, low-growing vegetation, and seasonal changes that create a unique habitat perfectly suited for the Arctic Fox's survival.</p>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🌡️ Climate</h3>
+                    <p>Extreme cold with temperatures ranging from -50°C in winter to 10°C in summer. The Arctic Fox has adapted to survive these dramatic temperature changes through its thick fur and behavioral adaptations.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🌱 Vegetation</h3>
+                    <p>The tundra is dominated by low-growing plants like mosses, lichens, and dwarf shrubs. This sparse vegetation provides cover for hunting and protection from predators.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🏔️ Terrain</h3>
+                    <p>Rolling hills, valleys, and coastal areas create diverse microhabitats. Arctic Foxes prefer areas with good visibility for hunting and access to denning sites.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>❄️ Seasonal Changes</h3>
+                    <p>Dramatic seasonal variations affect food availability and behavior. Summer brings 24-hour daylight, while winter brings months of darkness and extreme cold.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Adaptation to Extreme Conditions</h2>
+                <p>Arctic Foxes have evolved remarkable adaptations to survive in their harsh habitat. Their thick, multi-layered fur provides excellent insulation, while their compact body size helps minimize heat loss. Their keen senses and hunting skills allow them to locate prey even under deep snow.</p>
+                
+                <p>The fox's ability to change fur color seasonally - from white in winter to brown in summer - provides perfect camouflage against the changing Arctic landscape, making them nearly invisible to both predators and prey.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="index.html" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arctic Fox Conservation. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

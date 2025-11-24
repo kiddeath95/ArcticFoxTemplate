@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Fox - Polar Night</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e6ed;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.2em;
+            font-weight: 300;
+            color: #00d4ff;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #e0e6ed;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 25px;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+            text-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 120px 0;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(0, 191, 255, 0.05) 0%, transparent 50%);
+            animation: aurora 8s ease-in-out infinite alternate;
+        }
+        
+        @keyframes aurora {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        .hero h1 {
+            font-size: 4.5em;
+            font-weight: 200;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero p {
+            font-size: 1.5em;
+            color: #b0c4de;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            position: relative;
+        }
+        
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            margin-top: 100px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.8) 100%);
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .page-card:hover::before {
+            left: 100%;
+        }
+        
+        .page-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.4);
+        }
+        
+        .page-card h3 {
+            color: #00d4ff;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            font-weight: 300;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+        
+        .page-card p {
+            color: #b0c4de;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+        
+        .page-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: #0f0f23;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .page-link:hover {
+            background: linear-gradient(135deg, #0099cc 0%, #00d4ff 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            color: #b0c4de;
+            text-align: center;
+            padding: 60px 0;
+            margin-top: 120px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .back-link:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🦊 Arctic Fox</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#habitat">Habitat</a></li>
+                <li><a href="#conservation">Conservation</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Arctic Fox</h1>
+            <p>Under the mystical polar night sky, where aurora dances and stars shine bright</p>
+        </div>
+    </section>
+    
+    <section class="content">
+        <div class="container">
+            <div class="page-grid">
+                <div class="page-card">
+                    <h3>🏔️ Habitat</h3>
+                    <p>Explore the mysterious Arctic wilderness under the polar night, where the landscape transforms into a magical realm of ice and snow under the dancing aurora.</p>
+                    <a href="habitat.html" class="page-link">Enter the Night</a>
+                </div>
+                
+                <div class="page-card">
+                    <h3>⚠️ Why Endangered</h3>
+                    <p>Discover the hidden threats that lurk in the darkness, threatening the survival of these magnificent creatures in their polar night domain.</p>
+                    <a href="endangered.html" class="page-link">Uncover Threats</a>
+                </div>
+                
+                <div class="page-card">
+                    <h3>🤝 How to Help</h3>
+                    <p>Join the guardians of the polar night in protecting Arctic Foxes and preserving the mystical beauty of their frozen realm.</p>
+                    <a href="help.html" class="page-link">Become a Guardian</a>
+                </div>
+                
+                <div class="page-card">
+                    <h3>📸 Gallery</h3>
+                    <p>Captivating images of Arctic Foxes illuminated by the ethereal glow of the aurora borealis and starlit polar nights.</p>
+                    <a href="gallery.html" class="page-link">Witness the Magic</a>
+                </div>
+                
+                <div class="page-card">
+                    <h3>ℹ️ About the Animal</h3>
+                    <p>Delve into the secrets of Arctic Fox biology and behavior, revealed under the mysterious polar night sky.</p>
+                    <a href="about.html" class="page-link">Discover Secrets</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arctic Fox Conservation. Guardians of the polar night.</p>
+            <a href="../index.html" class="back-link">← Back to Design Concepts</a>
+        </div>
+    </footer>
+</body>
+</html>

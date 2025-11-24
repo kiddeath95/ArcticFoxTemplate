@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Fox Habitat - Snowy Landscape</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #e8f4f8 0%, #d1ecf1 50%, #bee5eb 100%);
+            color: #2c3e50;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 248, 255, 0.9) 100%);
+            backdrop-filter: blur(15px);
+            padding: 25px 0;
+            border-bottom: 2px solid rgba(135, 206, 235, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2em;
+            font-weight: 400;
+            color: #4682b4;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+        
+        .nav-links a:hover {
+            color: #4682b4;
+            background: rgba(135, 206, 235, 0.1);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 50%, #ddeeff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="snow" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.3)"/></pattern></defs><rect width="100" height="100" fill="url(%23snow)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero p {
+            font-size: 1.4em;
+            color: #5a6c7d;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section h2 {
+            font-size: 2.8em;
+            font-weight: 300;
+            color: #4682b4;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section p {
+            font-size: 1.2em;
+            color: #5a6c7d;
+            margin-bottom: 30px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            margin-top: 80px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border-radius: 20px;
+            padding: 45px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(135, 206, 235, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(135, 206, 235, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+        
+        .info-card:hover::before {
+            opacity: 1;
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border-color: rgba(135, 206, 235, 0.4);
+        }
+        
+        .info-card h3 {
+            color: #4682b4;
+            margin-bottom: 25px;
+            font-size: 1.7em;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .info-card p {
+            color: #5a6c7d;
+            margin-bottom: 0;
+            font-size: 1.1em;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .landscape-section {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            border-radius: 25px;
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .landscape-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="mountains" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse"><polygon points="0,30 15,10 30,30" fill="rgba(135,206,235,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23mountains)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .landscape-section h2 {
+            color: #4682b4;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .landscape-section p {
+            color: #5a6c7d;
+            font-size: 1.2em;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4682b4 0%, #5a9fd4 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(70, 130, 180, 0.3);
+            margin-top: 50px;
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #5a9fd4 0%, #4682b4 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(70, 130, 180, 0.4);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #b0c4de;
+            text-align: center;
+            padding: 50px 0;
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🦊 Arctic Fox</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="habitat.html">Habitat</a></li>
+                <li><a href="endangered.html">Endangered</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Arctic Fox Habitat</h1>
+            <p>Journey through the pristine snow-covered landscapes where the Arctic Fox roams free</p>
+        </div>
+    </section>
+    
+    <section class="content">
+        <div class="container">
+            <div class="section">
+                <h2>The Snowy Arctic Tundra</h2>
+                <p>The Arctic Fox inhabits one of the most breathtaking landscapes on Earth - the vast, snow-covered Arctic tundra. This pristine wilderness stretches across the northern reaches of our planet, where snow-capped mountains meet frozen plains in a landscape of unparalleled beauty.</p>
+                
+                <p>Imagine endless expanses of pure white snow, interrupted only by the occasional rocky outcrop or frozen lake. The Arctic tundra is a place where the horizon seems infinite, where the sky meets the earth in a seamless blend of blues and whites, creating a dreamlike landscape that has inspired explorers and artists for centuries.</p>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🏔️ Mountain Ranges</h3>
+                    <p>The Arctic landscape is dominated by majestic mountain ranges that pierce through the snow-covered plains. These mountains provide shelter from harsh winds and create microclimates where Arctic Foxes can find refuge during the most severe weather conditions.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>❄️ Snow-Covered Plains</h3>
+                    <p>Vast, open plains covered in deep snow create the perfect hunting grounds for Arctic Foxes. The snow acts as both camouflage and insulation, while the open terrain provides excellent visibility for spotting prey from great distances.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🌊 Frozen Lakes</h3>
+                    <p>Countless frozen lakes dot the Arctic landscape, their icy surfaces reflecting the pale winter sun. These frozen bodies of water provide important water sources and hunting opportunities for Arctic Foxes throughout the long winter months.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🌲 Sparse Vegetation</h3>
+                    <p>Low-growing tundra vegetation, including mosses, lichens, and dwarf shrubs, provides essential cover and hunting opportunities. These hardy plants have adapted to survive in the extreme cold, creating a delicate ecosystem that Arctic Foxes depend on.</p>
+                </div>
+            </div>
+            
+            <div class="landscape-section">
+                <h2>A Landscape of Dreams</h2>
+                <p>The Arctic tundra is more than just a habitat - it's a living work of art. The interplay of light and shadow across the snow-covered landscape creates an ever-changing canvas of beauty. During the long Arctic winter, the landscape is bathed in the soft, ethereal light of the polar sun, creating scenes of breathtaking beauty that seem almost otherworldly.</p>
+                
+                <p>In this frozen paradise, Arctic Foxes move like ghosts through the snow, their white winter coats making them nearly invisible against the pristine white backdrop. They are perfectly adapted to this harsh yet beautiful environment, their survival dependent on their intimate knowledge of every snow drift, every rocky outcrop, every hidden den site.</p>
+            </div>
+            
+            <div class="section">
+                <h2>Seasonal Transformations</h2>
+                <p>The Arctic landscape undergoes dramatic seasonal changes that shape the lives of Arctic Foxes. In winter, the land is locked in ice and snow, creating a monochromatic world of whites and grays. But as spring approaches, the landscape begins to awaken, revealing hidden colors and life that was dormant beneath the snow.</p>
+                
+                <p>Summer brings a brief but spectacular transformation, as the snow melts to reveal a carpet of colorful tundra vegetation. This is when Arctic Foxes shed their white winter coats for their summer brown, perfectly matching the newly revealed landscape of their frozen home.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="index.html" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arctic Fox Conservation. Protecting the Arctic wilderness.</p>
+        </div>
+    </footer>
+</body>
+</html>

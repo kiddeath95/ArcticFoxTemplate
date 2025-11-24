@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Fox - Minimalist Arctic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 123, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 300;
+            color: #007bff;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #007bff;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: 200;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 80px 0;
+        }
+        
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .page-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 123, 255, 0.1);
+        }
+        
+        .page-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .page-card h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            font-weight: 300;
+        }
+        
+        .page-card p {
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+        
+        .page-link {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .page-link:hover {
+            background: #0056b3;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 20px;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🦊 Arctic Fox</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#habitat">Habitat</a></li>
+                <li><a href="#conservation">Conservation</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Arctic Fox</h1>
+            <p>Discover the beauty and importance of the Arctic Fox in its frozen wilderness</p>
+        </div>
+    </section>
+    
+    <section class="content">
+        <div class="container">
+            <div class="page-grid">
+                <div class="page-card">
+                    <h3>🏔️ Habitat</h3>
+                    <p>Explore the harsh yet beautiful Arctic tundra where these magnificent creatures call home. Learn about their adaptation to extreme cold.</p>
+                    <a href="habitat.html" class="page-link">Learn More</a>
+                </div>
+                
+                <div class="page-card">
+                    <h3>⚠️ Why Endangered</h3>
+                    <p>Understand the threats facing Arctic Foxes and the challenges they face in a changing climate and environment.</p>
+                    <a href="endangered.html" class="page-link">Learn More</a>
+                </div>
+                
+                <div class="page-card">
+                    <h3>🤝 How to Help</h3>
+                    <p>Discover ways you can contribute to Arctic Fox conservation efforts and support organizations making a difference.</p>
+                    <a href="help.html" class="page-link">Learn More</a>
+                </div>
+                
+                <div class="page-card">
+                    <h3>📸 Gallery</h3>
+                    <p>Beautiful images showcasing Arctic Foxes in their natural habitat, from playful cubs to majestic adults.</p>
+                    <a href="gallery.html" class="page-link">View Gallery</a>
+                </div>
+                
+                <div class="page-card">
+                    <h3>ℹ️ About the Animal</h3>
+                    <p>Comprehensive information about Arctic Fox biology, behavior, and unique characteristics that make them special.</p>
+                    <a href="about.html" class="page-link">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arctic Fox Conservation. All rights reserved.</p>
+            <a href="../index.html" class="back-link">← Back to Design Concepts</a>
+        </div>
+    </footer>
+</body>
+</html>

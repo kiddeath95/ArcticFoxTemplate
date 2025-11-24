@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Arctic Foxes - Snowy Landscape</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #e8f4f8 0%, #d1ecf1 50%, #bee5eb 100%);
+            color: #2c3e50;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 248, 255, 0.9) 100%);
+            backdrop-filter: blur(15px);
+            padding: 25px 0;
+            border-bottom: 2px solid rgba(135, 206, 235, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2em;
+            font-weight: 400;
+            color: #4682b4;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+        
+        .nav-links a:hover {
+            color: #4682b4;
+            background: rgba(135, 206, 235, 0.1);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 50%, #ddeeff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="snow" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.3)"/></pattern></defs><rect width="100" height="100" fill="url(%23snow)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero p {
+            font-size: 1.4em;
+            color: #5a6c7d;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section h2 {
+            font-size: 2.8em;
+            font-weight: 300;
+            color: #4682b4;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section p {
+            font-size: 1.2em;
+            color: #5a6c7d;
+            margin-bottom: 30px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            margin-top: 80px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border-radius: 20px;
+            padding: 45px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(135, 206, 235, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(135, 206, 235, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+        
+        .info-card:hover::before {
+            opacity: 1;
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border-color: rgba(135, 206, 235, 0.4);
+        }
+        
+        .info-card h3 {
+            color: #4682b4;
+            margin-bottom: 25px;
+            font-size: 1.7em;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .info-card p {
+            color: #5a6c7d;
+            margin-bottom: 0;
+            font-size: 1.1em;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            border-radius: 25px;
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="snowflakes" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M15,5 L15,25 M5,15 L25,15 M10,10 L20,20 M20,10 L10,20" stroke="rgba(135,206,235,0.1)" stroke-width="1" fill="none"/></pattern></defs><rect width="100" height="100" fill="url(%23snowflakes)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .stats-section h2 {
+            color: #4682b4;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 300;
+            color: #4682b4;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-label {
+            color: #5a6c7d;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+        
+        .behavior-section {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            border-radius: 25px;
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .behavior-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="paws" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="3" fill="rgba(135,206,235,0.1)"/><circle cx="15" cy="25" r="2" fill="rgba(135,206,235,0.1)"/><circle cx="25" cy="25" r="2" fill="rgba(135,206,235,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23paws)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .behavior-section h2 {
+            color: #4682b4;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .behavior-section p {
+            color: #5a6c7d;
+            font-size: 1.2em;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .behavior-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .behavior-item {
+            text-align: center;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .behavior-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .behavior-item h4 {
+            color: #4682b4;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: 500;
+        }
+        
+        .behavior-item p {
+            color: #5a6c7d;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4682b4 0%, #5a9fd4 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(70, 130, 180, 0.3);
+            margin-top: 50px;
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #5a9fd4 0%, #4682b4 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(70, 130, 180, 0.4);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #b0c4de;
+            text-align: center;
+            padding: 50px 0;
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🦊 Arctic Fox</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="habitat.html">Habitat</a></li>
+                <li><a href="endangered.html">Endangered</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>About Arctic Foxes</h1>
+            <p>Comprehensive insights into Arctic Fox biology, behavior, and the remarkable adaptations that help them thrive in the cold</p>
+        </div>
+    </section>
+    
+    <section class="content">
+        <div class="container">
+            <div class="section">
+                <h2>Masters of the Frozen Wilderness</h2>
+                <p>The Arctic Fox (Vulpes lagopus) is a remarkable creature that has mastered the art of survival in one of the most extreme environments on Earth. These beautiful animals have evolved over thousands of years to thrive in the snow-covered landscapes of the Arctic, where temperatures can drop to -50°C (-58°F) and the landscape is locked in ice and snow for much of the year.</p>
+                
+                <p>In the pristine white wilderness of the Arctic, Arctic Foxes move like ghosts through the snow, their white winter coats making them nearly invisible against the frozen landscape. They are perfectly adapted to this harsh yet beautiful environment, their survival dependent on their intimate knowledge of every snow drift, every rocky outcrop, every hidden den site.</p>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📏 Physical Characteristics</h3>
+                    <p>Arctic Foxes are small, compact canids, typically weighing 3-7 kg (6.6-15.4 lbs) and measuring 46-68 cm (18-27 inches) in length, with an additional 30-40 cm (12-16 inches) tail. Their compact size helps minimize heat loss in the extreme cold, while their thick, multi-layered fur provides exceptional insulation against the harsh Arctic weather.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🎨 Seasonal Color Change</h3>
+                    <p>One of their most remarkable features is their seasonal color change. In winter, their fur is pure white for perfect camouflage in the snow, while in summer it changes to brown or gray to blend with the tundra vegetation. This adaptation is essential for their survival in the changing Arctic landscape.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🧠 Intelligence & Behavior</h3>
+                    <p>Arctic Foxes are highly intelligent and adaptable creatures. They exhibit complex social behaviors, excellent problem-solving skills, and remarkable hunting techniques that demonstrate their cognitive abilities. Their intelligence is crucial for survival in the challenging Arctic environment.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🌡️ Temperature Adaptations</h3>
+                    <p>Their thick, multi-layered fur provides exceptional insulation, while their small ears and short muzzle minimize heat loss. They can maintain their body temperature even in extreme cold conditions, making them one of the most cold-adapted mammals on Earth.</p>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h2>Key Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">3-7</div>
+                        <div class="stat-label">Weight (kg)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">46-68</div>
+                        <div class="stat-label">Length (cm)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3-4</div>
+                        <div class="stat-label">Lifespan (years)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">-50°C</div>
+                        <div class="stat-label">Survival Temperature</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="behavior-section">
+                <h2>Behavior & Lifestyle in the Snow</h2>
+                <p>Arctic Foxes exhibit fascinating behaviors that have evolved to help them survive in their harsh snowy environment. From their hunting techniques to their social structures, every aspect of their behavior is adapted to Arctic life. They are perfectly suited to their frozen home, where every day is a challenge of survival.</p>
+                
+                <div class="behavior-grid">
+                    <div class="behavior-item">
+                        <h4>🏠 Denning in Snow</h4>
+                        <p>Arctic Foxes dig extensive dens in the frozen ground, often with multiple entrances and chambers for protection from predators and harsh weather. These dens provide crucial shelter during the long Arctic winter.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>🎯 Snow Hunting</h4>
+                        <p>They use their incredible hearing to locate prey beneath the snow, then leap high into the air to dive down and catch their target. This hunting technique is perfectly adapted to their snowy environment.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>👨‍👩‍👧‍👦 Family Life</h4>
+                        <p>Arctic Foxes form monogamous pairs and both parents care for their young, with the male providing food while the female stays with the cubs. This cooperative parenting is essential for survival in the harsh Arctic.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>🗺️ Territory</h4>
+                        <p>They maintain territories that can range from 2-20 square kilometers, depending on food availability and population density. These territories are carefully defended and provide access to essential resources.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>🍽️ Diet</h4>
+                        <p>Their diet consists mainly of lemmings, voles, and other small mammals, supplemented by birds, eggs, and carrion when available. They are opportunistic feeders, adapting their diet to what's available in their snowy environment.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>❄️ Winter Survival</h4>
+                        <p>During harsh winters, they may follow polar bears to scavenge seal remains, demonstrating their resourcefulness and adaptability. This behavior shows their incredible ability to survive in the most challenging conditions.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Guardians of the Arctic</h2>
+                <p>Arctic Foxes play a crucial role in Arctic ecosystems as both predators and prey. Their presence helps maintain the delicate balance of Arctic food webs, and their burrowing activities create habitats for other species. They are truly the guardians of the Arctic, playing a vital role in maintaining the health of their frozen home.</p>
+                
+                <p>As indicators of Arctic ecosystem health, the conservation of Arctic Foxes is essential for understanding and protecting the broader Arctic environment. Their survival is closely linked to the health of the entire Arctic ecosystem, making them a symbol of the fragile beauty of the frozen north.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="index.html" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arctic Fox Conservation. Protecting the Arctic wilderness.</p>
+        </div>
+    </footer>
+</body>
+</html>

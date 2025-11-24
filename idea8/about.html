@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About the Arctic Fox</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg-main: #020817;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.25);
+      --accent-strong: #0ea5e9;
+      --text-main: #e5f2ff;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --nav-height: 60px;
+      --radius-xl: 18px;
+      --shadow-soft: 0 22px 40px rgba(15, 23, 42, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+      "Segoe UI", sans-serif;
+      background:
+              radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
+              radial-gradient(circle at 100% 0%, rgba(129, 230, 217, 0.18), transparent 55%),
+              radial-gradient(circle at 50% 100%, rgba(30, 64, 175, 0.5), transparent 60%),
+              var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Snow canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Page layout */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+              to bottom,
+              rgba(2, 8, 23, 0.96),
+              rgba(2, 8, 23, 0.75),
+              transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.17);
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background:
+              radial-gradient(circle at 30% 15%, #e0f2fe, transparent 55%),
+              radial-gradient(circle at 70% 80%, #38bdf8, transparent 55%),
+              radial-gradient(circle at 0% 100%, #0f172a, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.9);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+    }
+
+    .brand-title {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-size: 0.7rem;
+    }
+
+    .brand-subtitle {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+      font-size: 0.75rem;
+      padding-bottom: 0.15rem;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.32rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent), #a5f3fc);
+      transition: width 0.2s ease-out;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text-main);
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 3rem 1.5rem 2.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .content {
+      max-width: 1000px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      padding: 2.2rem 2.2rem 2.4rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .main-text h1 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 2.1rem;
+    }
+
+    .latin-name {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--accent-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .main-text p {
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .highlight {
+      margin-top: 1.2rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.9));
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .highlight strong {
+      color: var(--accent-strong);
+    }
+
+    /* Side column */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mini-card {
+      border-radius: 14px;
+      padding: 1rem 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.86));
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .mini-card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-strong);
+    }
+
+    .stat-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+    }
+
+    .stat-list li {
+      margin-bottom: 0.3rem;
+    }
+
+    .tagline {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .season-row {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .season-chip {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 0.45rem 0.7rem;
+      text-align: center;
+    }
+
+    .season-chip span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 0.1rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(12px);
+      background: linear-gradient(
+              to top,
+              rgba(2, 6, 23, 0.9),
+              rgba(2, 6, 23, 0.6),
+              transparent
+      );
+    }
+
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner a {
+      color: var(--accent-strong);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+        padding: 0.7rem 1.1rem 0.5rem;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+      }
+
+      main {
+        padding: 2.4rem 1rem 2.2rem;
+      }
+
+      .content {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.9rem 1.5rem 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<canvas id="snowCanvas"></canvas>
+
+<div class="page-wrap">
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo"></div>
+        <div class="brand-text">
+          <span class="brand-title">Vulpes lagopus</span>
+          <span class="brand-subtitle">About the Arctic Fox</span>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="habitat.html">Habitat</a>
+        <a href="conservation.html">Conservation</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="howtohelp.html">How to Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="content">
+      <section class="main-text" aria-labelledby="about-title">
+        <div class="eyebrow">Profile</div>
+        <h1 id="about-title">The Arctic Fox</h1>
+        <div class="latin-name"><em>Vulpes lagopus</em> &mdash; “hare-footed fox”</div>
+
+        <p>
+          The Arctic fox is a small northern canid built for surviving long, dark winters.
+          A compact body, short muzzle, small ears and thick fur all work together to
+          minimize heat loss in the open tundra.
+        </p>
+        <p>
+          Unlike many predators, the Arctic fox spends much of its life in wide, treeless
+          landscapes where cover is scarce. Its primary defenses are camouflage, caution,
+          and an astonishingly efficient winter coat that covers everything from nose to toes.
+        </p>
+        <p>
+          During the short Arctic summer, it hunts rodents, birds, and invertebrates,
+          scavenges from larger predators, and caches extra food in shallow pits or under rocks.
+          These food stashes help bridge the long, lean months when storms bury the landscape.
+        </p>
+
+        <div class="highlight">
+          <strong>Fun detail:</strong>
+          A single Arctic fox can use the same den complex for decades, inheriting and
+          expanding tunnels that may have dozens of entrances scattered across a hillside.
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="mini-card">
+          <div class="tagline">Quick stats</div>
+          <h2>Size & Lifespan</h2>
+          <ul class="stat-list">
+            <li><strong>Body length:</strong> ~46–68 cm</li>
+            <li><strong>Tail:</strong> ~25–35 cm, thick and fluffy</li>
+            <li><strong>Weight:</strong> typically 2.5–9 kg</li>
+            <li><strong>Lifespan:</strong> 3–6 years in the wild, sometimes up to 10</li>
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <div class="tagline">Built for cold</div>
+          <h2>Key Adaptations</h2>
+          <ul class="stat-list">
+            <li>Extremely dense fur, including on paws, acting like natural snow boots.</li>
+            <li>Short ears and muzzle to reduce exposed surface area.</li>
+            <li>Ability to maintain core temperature down to around −50°C.</li>
+            <li>Excellent hearing to detect prey under snow and ice.</li>
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <div class="tagline">Seasonal style</div>
+          <h2>Coat Changes</h2>
+          <p class="stat-list">
+            Many Arctic foxes shift from a bright white winter coat to a mottled brown or
+            grey coat in summer, blending into rocks, tundra plants, and bare ground.
+          </p>
+          <div class="season-row">
+            <div class="season-chip">
+              <span>Winter</span>
+              Snow-white, thick and fluffy
+            </div>
+            <div class="season-chip">
+              <span>Summer</span>
+              Brown / grey with lighter underside
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2025 Arctic Fox Field Notes</div>
+      <a href="howtohelp.html">How to Help</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Reuse the snow / ice particle system
+
+  const canvas = document.getElementById("snowCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  let flakes = [];
+  const FLAKE_COUNT = 150;
+
+  function resizeCanvas() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+  }
+
+  function createFlake() {
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: 1 + Math.random() * 2.3,
+      speedY: 0.4 + Math.random() * 1.1,
+      speedX: -0.4 + Math.random() * 0.8,
+      wobble: Math.random() * Math.PI * 2
+    };
+  }
+
+  function initFlakes() {
+    flakes = [];
+    for (let i = 0; i < FLAKE_COUNT; i++) {
+      flakes.push(createFlake());
+    }
+  }
+
+  function updateAndDraw() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "rgba(241, 245, 249, 0.9)";
+
+    for (const flake of flakes) {
+      flake.wobble += 0.02;
+      flake.x += flake.speedX + Math.sin(flake.wobble) * 0.15;
+      flake.y += flake.speedY;
+
+      if (flake.y > height + 5 || flake.x < -10 || flake.x > width + 10) {
+        flake.x = Math.random() * width;
+        flake.y = -10;
+        flake.radius = 1 + Math.random() * 2.3;
+        flake.speedY = 0.4 + Math.random() * 1.1;
+        flake.speedX = -0.4 + Math.random() * 0.8;
+      }
+
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(updateAndDraw);
+  }
+
+  resizeCanvas();
+  initFlakes();
+  updateAndDraw();
+
+  window.addEventListener("resize", () => {
+    resizeCanvas();
+    initFlakes();
+  });
+</script>
+</body>
+</html>

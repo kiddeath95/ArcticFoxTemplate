@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Arctic Foxes Are Endangered - Snowy Landscape</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #e8f4f8 0%, #d1ecf1 50%, #bee5eb 100%);
+            color: #2c3e50;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 248, 255, 0.9) 100%);
+            backdrop-filter: blur(15px);
+            padding: 25px 0;
+            border-bottom: 2px solid rgba(135, 206, 235, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2em;
+            font-weight: 400;
+            color: #4682b4;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+        
+        .nav-links a:hover {
+            color: #4682b4;
+            background: rgba(135, 206, 235, 0.1);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 50%, #ddeeff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="snow" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.3)"/></pattern></defs><rect width="100" height="100" fill="url(%23snow)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero p {
+            font-size: 1.4em;
+            color: #5a6c7d;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section h2 {
+            font-size: 2.8em;
+            font-weight: 300;
+            color: #4682b4;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section p {
+            font-size: 1.2em;
+            color: #5a6c7d;
+            margin-bottom: 30px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        
+        .threats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            margin-top: 80px;
+        }
+        
+        .threat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border-radius: 20px;
+            padding: 45px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(135, 206, 235, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .threat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(220, 53, 69, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+        
+        .threat-card:hover::before {
+            opacity: 1;
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+        
+        .threat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border-color: rgba(220, 53, 69, 0.3);
+        }
+        
+        .threat-card h3 {
+            color: #dc3545;
+            margin-bottom: 25px;
+            font-size: 1.7em;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .threat-card p {
+            color: #5a6c7d;
+            margin-bottom: 0;
+            font-size: 1.1em;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .crisis-section {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
+            border-radius: 25px;
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .crisis-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="warning" x="0" y="0" width="25" height="25" patternUnits="userSpaceOnUse"><polygon points="12.5,2 22,8 22,17 12.5,23 3,17 3,8" fill="rgba(220,53,69,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23warning)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .crisis-section h2 {
+            color: #dc3545;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .crisis-section p {
+            color: #5a6c7d;
+            font-size: 1.2em;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            border-radius: 25px;
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-top: 50px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 300;
+            color: #4682b4;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-label {
+            color: #5a6c7d;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4682b4 0%, #5a9fd4 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(70, 130, 180, 0.3);
+            margin-top: 50px;
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #5a9fd4 0%, #4682b4 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(70, 130, 180, 0.4);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #b0c4de;
+            text-align: center;
+            padding: 50px 0;
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🦊 Arctic Fox</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="habitat.html">Habitat</a></li>
+                <li><a href="endangered.html">Endangered</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Why Arctic Foxes Are Endangered</h1>
+            <p>Understanding the delicate balance of Arctic ecosystems and the challenges these beautiful creatures face</p>
+        </div>
+    </section>
+    
+    <section class="content">
+        <div class="container">
+            <div class="section">
+                <h2>The Fragile Arctic Balance</h2>
+                <p>In the pristine snow-covered landscapes of the Arctic, a delicate balance has existed for thousands of years. Arctic Foxes have been an integral part of this frozen ecosystem, perfectly adapted to survive in one of the harshest environments on Earth. However, this ancient balance is now under threat from forces that are rapidly changing the Arctic landscape.</p>
+                
+                <p>The same snow-covered mountains and frozen plains that have sheltered Arctic Foxes for millennia are now facing unprecedented challenges. Climate change is melting the very foundation of their existence, while human activities are encroaching on their pristine wilderness home.</p>
+            </div>
+            
+            <div class="threats-grid">
+                <div class="threat-card">
+                    <h3>🌡️ Climate Change</h3>
+                    <p>The warming Arctic is melting the snow and ice that Arctic Foxes depend on for camouflage and hunting. Rising temperatures are disrupting the delicate seasonal cycles that have governed Arctic life for centuries, threatening the very foundation of their existence.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h3>🏭 Industrial Development</h3>
+                    <p>Mining, oil exploration, and infrastructure development are fragmenting the pristine Arctic landscape. These activities destroy denning sites, disrupt migration routes, and introduce pollution into the once-pristine Arctic environment.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h3>🦅 Competition from Red Foxes</h3>
+                    <p>As temperatures rise, red foxes are expanding northward into Arctic Fox territory. These larger, more aggressive competitors are displacing Arctic Foxes from their traditional hunting grounds and denning sites.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h3>🎯 Historical Overhunting</h3>
+                    <p>For centuries, Arctic Foxes were hunted for their beautiful fur. While hunting is now regulated in most areas, historical overhunting has left lasting impacts on populations, and illegal hunting still occurs in some regions.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h3>🦌 Prey Scarcity</h3>
+                    <p>Climate change is disrupting the population cycles of lemmings and other prey species. These unpredictable changes in food availability make it increasingly difficult for Arctic Foxes to find enough food to survive and reproduce.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h3>🚗 Human Disturbance</h3>
+                    <p>Increased tourism and research activities in the Arctic are disturbing Arctic Foxes during critical periods like denning and raising young. These disturbances can cause foxes to abandon their dens and young.</p>
+                </div>
+            </div>
+            
+            <div class="crisis-section">
+                <h2>The Silent Crisis</h2>
+                <p>In the vast, snow-covered expanses of the Arctic, a silent crisis is unfolding. Arctic Foxes, once abundant across the frozen tundra, are facing unprecedented challenges that threaten their very survival. The same pristine landscapes that have inspired wonder and awe for centuries are now bearing witness to a struggle for survival.</p>
+                
+                <p>This is not just about losing a single species - it's about losing a vital part of the Arctic ecosystem. Arctic Foxes play a crucial role in maintaining the delicate balance of Arctic life, and their disappearance would have far-reaching consequences for the entire Arctic environment.</p>
+            </div>
+            
+            <div class="stats-section">
+                <h2>Population Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">200,000</div>
+                        <div class="stat-label">Estimated Global Population</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">-30%</div>
+                        <div class="stat-label">Population Decline (30 years)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Subspecies at Risk</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Years to Potential Extinction</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>A Call to Action</h2>
+                <p>The time to act is now. Every day that passes without action brings us closer to a world without Arctic Foxes. But there is hope - with proper conservation measures, habitat protection, and climate action, we can ensure that these magnificent creatures continue to thrive in their frozen home.</p>
+                
+                <p>Together, we can preserve the pristine beauty of the Arctic landscape and ensure that future generations will have the opportunity to witness the wonder of Arctic Foxes in their natural habitat. The fate of these beautiful creatures lies in our hands.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="index.html" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arctic Fox Conservation. Protecting the Arctic wilderness.</p>
+        </div>
+    </footer>
+</body>
+</html>

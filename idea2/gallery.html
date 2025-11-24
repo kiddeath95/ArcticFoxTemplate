@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Fox Gallery - Snowy Landscape</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #e8f4f8 0%, #d1ecf1 50%, #bee5eb 100%);
+            color: #2c3e50;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 248, 255, 0.9) 100%);
+            backdrop-filter: blur(15px);
+            padding: 25px 0;
+            border-bottom: 2px solid rgba(135, 206, 235, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2em;
+            font-weight: 400;
+            color: #4682b4;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+        
+        .nav-links a:hover {
+            color: #4682b4;
+            background: rgba(135, 206, 235, 0.1);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 50%, #ddeeff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="snow" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.3)"/></pattern></defs><rect width="100" height="100" fill="url(%23snow)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero p {
+            font-size: 1.4em;
+            color: #5a6c7d;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .photo-categories {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            color: #4682b4;
+            padding: 15px 30px;
+            border: 2px solid #4682b4;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(70, 130, 180, 0.1);
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            background: linear-gradient(135deg, #4682b4 0%, #5a9fd4 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(70, 130, 180, 0.3);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+        
+        .gallery-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(135, 206, 235, 0.2);
+            position: relative;
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(135, 206, 235, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .gallery-item:hover::before {
+            left: 100%;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border-color: rgba(135, 206, 235, 0.4);
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4682b4;
+            font-size: 4em;
+            position: relative;
+        }
+        
+        .gallery-image::before {
+            content: '🦊';
+            font-size: 5em;
+            opacity: 0.4;
+        }
+        
+        .gallery-content {
+            padding: 30px;
+        }
+        
+        .gallery-content h3 {
+            color: #4682b4;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-content p {
+            color: #5a6c7d;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+        
+        .featured-section {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            border-radius: 25px;
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" x="0" y="0" width="25" height="25" patternUnits="userSpaceOnUse"><polygon points="12.5,2 15,8 20,8 16,12 17,17 12.5,14 8,17 9,12 5,8 10,8" fill="rgba(135,206,235,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .featured-section h2 {
+            color: #4682b4;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .featured-image {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4682b4;
+            font-size: 5em;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .featured-image::before {
+            content: '🦊';
+            font-size: 6em;
+            opacity: 0.5;
+        }
+        
+        .featured-section p {
+            color: #5a6c7d;
+            font-size: 1.2em;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4682b4 0%, #5a9fd4 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(70, 130, 180, 0.3);
+            margin-top: 50px;
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #5a9fd4 0%, #4682b4 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(70, 130, 180, 0.4);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #b0c4de;
+            text-align: center;
+            padding: 50px 0;
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🦊 Arctic Fox</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="habitat.html">Habitat</a></li>
+                <li><a href="endangered.html">Endangered</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Arctic Fox Gallery</h1>
+            <p>Stunning photographs capturing Arctic Foxes in their natural snowy habitat</p>
+        </div>
+    </section>
+    
+    <section class="content">
+        <div class="container">
+            <div class="photo-categories">
+                <a href="#" class="category-btn active">All Photos</a>
+                <a href="#" class="category-btn">Winter Wonderland</a>
+                <a href="#" class="category-btn">Summer Tundra</a>
+                <a href="#" class="category-btn">Playful Cubs</a>
+                <a href="#" class="category-btn">Hunting in Snow</a>
+            </div>
+            
+            <div class="featured-section">
+                <h2>Featured Photo</h2>
+                <div class="featured-image"></div>
+                <p>A majestic Arctic Fox in its pristine white winter coat, perfectly camouflaged against the snow-covered landscape. This stunning image captures the fox's remarkable adaptation to its harsh Arctic environment, where every snowflake tells a story of survival and beauty.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-image"></div>
+                    <div class="gallery-content">
+                        <h3>Winter Camouflage</h3>
+                        <p>Arctic Fox in its pristine white winter coat, perfectly adapted to blend with the snow-covered tundra landscape. The fox's thick fur provides excellent insulation against the harsh Arctic cold.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image"></div>
+                    <div class="gallery-content">
+                        <h3>Summer Transition</h3>
+                        <p>Fox during the seasonal color change, showing the beautiful transition from winter white to summer brown. This adaptation helps them blend with the tundra vegetation during warmer months.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image"></div>
+                    <div class="gallery-content">
+                        <h3>Playful Cubs</h3>
+                        <p>Young Arctic Fox cubs playing near their den in the snow, learning essential survival skills in their first months of life. These playful moments are crucial for their development.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image"></div>
+                    <div class="gallery-content">
+                        <h3>Hunting in Snow</h3>
+                        <p>Arctic Fox using its incredible hearing to locate prey beneath the snow, demonstrating its remarkable hunting abilities. The fox leaps high into the air before diving down to catch its target.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image"></div>
+                    <div class="gallery-content">
+                        <h3>Family at Den</h3>
+                        <p>Arctic Fox family at their den site in the snow, showing the strong social bonds and family structure of these remarkable animals. Both parents work together to raise their young.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image"></div>
+                    <div class="gallery-content">
+                        <h3>Aurora Background</h3>
+                        <p>Arctic Fox silhouetted against the Northern Lights, capturing the magical beauty of the Arctic night sky. The aurora provides a stunning backdrop for these magnificent creatures.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image"></div>
+                    <div class="gallery-content">
+                        <h3>Summer Coat</h3>
+                        <p>Arctic Fox in its summer brown coat, perfectly adapted to blend with the tundra vegetation during the warmer months. This seasonal change is essential for survival.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image"></div>
+                    <div class="gallery-content">
+                        <h3>Alert and Watchful</h3>
+                        <p>Arctic Fox displaying its keen senses and alert nature, always ready to detect potential threats or opportunities in the snowy landscape. Their survival depends on constant vigilance.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image"></div>
+                    <div class="gallery-content">
+                        <h3>Arctic Landscape</h3>
+                        <p>Wide shot showing Arctic Foxes in their vast, open habitat, emphasizing the scale and beauty of the Arctic wilderness. The snow-covered landscape stretches endlessly to the horizon.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="index.html" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arctic Fox Conservation. Protecting the Arctic wilderness.</p>
+        </div>
+    </footer>
+</body>
+</html>

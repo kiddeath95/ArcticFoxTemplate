@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Arctic Foxes - Minimalist Arctic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 123, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 300;
+            color: #007bff;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #007bff;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: 200;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 80px 0;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section h2 {
+            font-size: 2.5em;
+            font-weight: 300;
+            color: #007bff;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section p {
+            font-size: 1.1em;
+            color: #6c757d;
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 123, 255, 0.1);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .info-card h3 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 300;
+        }
+        
+        .info-card p {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+        
+        .stats-section {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: 300;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 1.1em;
+        }
+        
+        .behavior-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 50px;
+            margin: 60px 0;
+        }
+        
+        .behavior-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .behavior-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .behavior-item h4 {
+            color: #007bff;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .behavior-item p {
+            color: #6c757d;
+            font-size: 0.95em;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            margin-top: 40px;
+        }
+        
+        .back-link:hover {
+            background: #0056b3;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🦊 Arctic Fox</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="habitat.html">Habitat</a></li>
+                <li><a href="endangered.html">Endangered</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>About Arctic Foxes</h1>
+            <p>Comprehensive information about Arctic Fox biology, behavior, and unique characteristics</p>
+        </div>
+    </section>
+    
+    <section class="content">
+        <div class="container">
+            <div class="section">
+                <h2>Species Overview</h2>
+                <p>The Arctic Fox (Vulpes lagopus) is a small fox native to the Arctic regions of the Northern Hemisphere. Known for its remarkable adaptations to extreme cold, this resilient species has evolved to thrive in one of the harshest environments on Earth.</p>
+                
+                <p>Arctic Foxes are among the most well-adapted mammals to cold climates, with unique physiological and behavioral traits that allow them to survive temperatures as low as -50°C (-58°F). Their thick fur, compact body size, and efficient metabolism make them perfectly suited for life in the Arctic tundra.</p>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📏 Physical Characteristics</h3>
+                    <p>Arctic Foxes are small canids, typically weighing 3-7 kg (6.6-15.4 lbs) and measuring 46-68 cm (18-27 inches) in length, with an additional 30-40 cm (12-16 inches) tail. Their compact size helps minimize heat loss in cold environments.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🎨 Seasonal Color Change</h3>
+                    <p>One of their most remarkable features is their seasonal color change. In winter, their fur is pure white for camouflage in snow, while in summer it changes to brown or gray to blend with tundra vegetation.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🧠 Intelligence & Behavior</h3>
+                    <p>Arctic Foxes are highly intelligent and adaptable. They exhibit complex social behaviors, excellent problem-solving skills, and remarkable hunting techniques that demonstrate their cognitive abilities.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🌡️ Temperature Adaptations</h3>
+                    <p>Their thick, multi-layered fur provides exceptional insulation, while their small ears and short muzzle minimize heat loss. They can maintain their body temperature even in extreme cold conditions.</p>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h2>Key Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">3-7</div>
+                        <div class="stat-label">Weight (kg)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">46-68</div>
+                        <div class="stat-label">Length (cm)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3-4</div>
+                        <div class="stat-label">Lifespan (years)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">-50°C</div>
+                        <div class="stat-label">Survival Temperature</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="behavior-section">
+                <h2>Behavior & Lifestyle</h2>
+                <p>Arctic Foxes exhibit fascinating behaviors that have evolved to help them survive in their harsh environment. From their hunting techniques to their social structures, every aspect of their behavior is adapted to Arctic life.</p>
+                
+                <div class="behavior-grid">
+                    <div class="behavior-item">
+                        <h4>🏠 Denning</h4>
+                        <p>Arctic Foxes dig extensive dens in the ground, often with multiple entrances and chambers for protection from predators and harsh weather.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>🎯 Hunting</h4>
+                        <p>They use their incredible hearing to locate prey beneath snow, then leap high into the air to dive down and catch their target.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>👨‍👩‍👧‍👦 Family Life</h4>
+                        <p>Arctic Foxes form monogamous pairs and both parents care for their young, with the male providing food while the female stays with the cubs.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>🗺️ Territory</h4>
+                        <p>They maintain territories that can range from 2-20 square kilometers, depending on food availability and population density.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>🍽️ Diet</h4>
+                        <p>Their diet consists mainly of lemmings, voles, and other small mammals, supplemented by birds, eggs, and carrion when available.</p>
+                    </div>
+                    
+                    <div class="behavior-item">
+                        <h4>❄️ Winter Survival</h4>
+                        <p>During harsh winters, they may follow polar bears to scavenge seal remains, demonstrating their resourcefulness and adaptability.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Conservation Importance</h2>
+                <p>Arctic Foxes play a crucial role in Arctic ecosystems as both predators and prey. Their presence helps maintain the delicate balance of Arctic food webs, and their burrowing activities create habitats for other species.</p>
+                
+                <p>As indicators of Arctic ecosystem health, the conservation of Arctic Foxes is essential for understanding and protecting the broader Arctic environment. Their survival is closely linked to the health of the entire Arctic ecosystem.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="index.html" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arctic Fox Conservation. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

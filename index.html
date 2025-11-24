@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Fox Website Design Concepts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .design-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .design-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .design-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .design-card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .design-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .design-link:hover {
+            transform: scale(1.05);
+        }
+        
+        .theme-preview {
+            height: 100px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .idea1 { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); color: #1565c0; }
+        .idea2 { background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); color: #7b1fa2; }
+        .idea3 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #00d4ff; }
+        .idea4 { background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%); color: #2e7d32; }
+        .idea5 { background: linear-gradient(135deg, #fff3e0 0%, #ffcc80 100%); color: #ef6c00; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🦊 Arctic Fox Website Design Concepts</h1>
+        <p class="subtitle">Choose from 5 unique Arctic-themed designs for your Arctic Fox conservation website</p>
+        
+        <div class="design-grid">
+            <div class="design-card">
+                <div class="theme-preview idea1">Minimalist Arctic</div>
+                <h3>Idea 1: Minimalist Arctic</h3>
+                <p>A clean, minimalist design featuring crisp whites, light blues, and elegant typography. Perfect for a professional, educational feel with subtle Arctic elements.</p>
+                <a href="idea1/index.html" class="design-link">View Design 1</a>
+            </div>
+            
+            <div class="design-card">
+                <div class="theme-preview idea2">Snowy Landscape</div>
+                <h3>Idea 2: Snowy Landscape</h3>
+                <p>Inspired by Arctic landscapes with gradient backgrounds mimicking snow-covered mountains and frozen tundras. Features soft, dreamy color palettes.</p>
+                <a href="idea2/index.html" class="design-link">View Design 2</a>
+            </div>
+            
+            <div class="design-card">
+                <div class="theme-preview idea3">Polar Night</div>
+                <h3>Idea 3: Polar Night</h3>
+                <p>A dark, atmospheric theme capturing the beauty of Arctic winter nights. Features deep blues, purples, and aurora-inspired color effects.</p>
+                <a href="idea3/index.html" class="design-link">View Design 3</a>
+            </div>
+            
+            <div class="design-card">
+                <div class="theme-preview idea4">Ice Crystal</div>
+                <h3>Idea 4: Ice Crystal</h3>
+                <p>Geometric and crystalline design with sharp, angular elements inspired by ice formations. Features cool blues and whites with geometric patterns.</p>
+                <a href="idea4/index.html" class="design-link">View Design 4</a>
+            </div>
+            
+            <div class="design-card">
+                <div class="theme-preview idea5">Arctic Expedition</div>
+                <h3>Idea 5: Arctic Expedition</h3>
+                <p>A vintage explorer aesthetic with warm, earthy tones and expedition-style typography. Perfect for an adventure and discovery theme.</p>
+                <a href="idea5/index.html" class="design-link">View Design 5</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

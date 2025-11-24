@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PublishConfigData" useTempFile="true" preserveTimestamps="false" remoteFilesAllowedToDisappearOnAutoupload="false">
+    <serverData>
+      <paths name="Pi-Server">
+        <serverdata>
+          <mappings>
+            <mapping deploy="/srv/apps/node/current" local="$PROJECT_DIR$/../Pi-Server/node" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
+      <paths name="WS">
+        <serverdata>
+          <mappings>
+            <mapping local="$PROJECT_DIR$" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
+      <paths name="krullcode.com">
+        <serverdata>
+          <mappings>
+            <mapping local="$PROJECT_DIR$" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
+    </serverData>
+  </component>
+</project>
